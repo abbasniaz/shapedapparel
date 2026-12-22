@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="SHAPED premium custom apparel for businesses, teams and events. Built by Intent." />
+  <meta name="description" content="SHAPED premium custom apparel for businesses, teams and events. Custom tees, hoodies and workwear, built by intent in Chicago." />
+  <meta name="theme-color" content="#111827" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SHAPED | Built by Intent" />
+  <meta property="og:description" content="Premium custom apparel for businesses, teams, events and everyday wear." />
+  <meta property="og:image" content="assets/Shapedlogo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <title>SHAPED | Built by Intent</title>
-  <link rel="stylesheet" href="styles.css?v=5001" />
-  <script defer src="script.js?v=5001"></script>
+  <link rel="stylesheet" href="styles.css?v=6001" />
+  <script defer src="script.js?v=6001"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,10 +69,10 @@
           <img src="assets/slideshow pic3.png" alt="SHAPED design preview 3" />
         </div>
         <div class="hero-slide">
-          <img src="assets/Designer (19).png" alt="SHAPED design preview 4" />
+          <img src="assets/shaped-home-background.png" alt="SHAPED custom apparel collection" />
         </div>
         <div class="hero-slide">
-          <img src="assets/Designer (20).png" alt="SHAPED design preview 5" />
+          <img src="assets/shaped-shop-background.png" alt="SHAPED shop collection" />
         </div>
 
         <button class="hero-nav hero-prev" aria-label="Previous slide" type="button">‹</button>
@@ -121,13 +128,13 @@
     <section id="payment" class="section reveal full-bleed-pad">
       <div class="payment-panel float-card">
         <p class="eyebrow">PAYMENT</p>
-        <h2>Secure checkout options</h2>
-        <p>Choose a payment method after your bag is ready. This page is a placeholder for future online payments.</p>
+        <h2>Secure checkout, powered by Stripe</h2>
+        <p>Add items to your bag and check out securely with card, Apple Pay or Google Pay. Bulk and custom orders can still request a quote or invoice.</p>
 
         <div class="payment-grid">
           <article>
             <h3>Card Payment</h3>
-            <p>Accept Visa, Mastercard, and AmEx through a checkout provider.</p>
+            <p>Visa, Mastercard, AmEx and more, processed securely by Stripe. We never see or store your card details.</p>
           </article>
           <article>
             <h3>Apple Pay / Google Pay</h3>
@@ -140,9 +147,11 @@
         </div>
 
         <div class="payment-actions">
-          <button class="button primary" id="payment-generate-quote" type="button">Generate Professional Quote</button>
+          <button class="button primary shine" id="payment-checkout" type="button">Checkout Securely with Stripe</button>
+          <button class="button secondary" id="payment-generate-quote" type="button">Generate Professional Quote</button>
           <a class="button secondary" href="#quote-form">Continue with quote form</a>
         </div>
+        <p class="payment-note">Standard shipping $7.95, free on orders over $100. See our <a href="policies.html#shipping">shipping</a>, <a href="policies.html#returns">returns</a> and <a href="policies.html#privacy">privacy</a> policies.</p>
       </div>
     </section>
 
@@ -218,8 +227,39 @@
     <section id="contact" class="section reveal full-bleed-pad">
       <p class="eyebrow">CONTACT</p>
       <h2>Let’s build something.</h2>
+      <p class="contact-copy">Questions about sizing, bulk pricing or a custom design? Message us and we will reply within 24 hours.</p>
+      <div class="actions">
+        <a class="button primary" href="https://wa.me/16269443531" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="button secondary" href="mailto:abbasniaz99@gmail.com">Email SHAPED</a>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>SHAPED</strong>
+      <span>Built by Intent</span>
+      <p>Premium custom apparel for businesses, teams, events and everyday wear.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#shop">Shop</a>
+      <a href="designer.html">Design Studio</a>
+      <a href="#quote-form">Get a Quote</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="footer-nav" aria-label="Policy navigation">
+      <a href="policies.html#privacy">Privacy Policy</a>
+      <a href="policies.html#shipping">Shipping</a>
+      <a href="policies.html#returns">Returns</a>
+      <a href="policies.html#terms">Terms</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:abbasniaz99@gmail.com">abbasniaz99@gmail.com</a>
+      <a href="https://wa.me/16269443531" target="_blank" rel="noopener">WhatsApp: +1 626 944 3531</a>
+      <span>Chicago, Illinois</span>
+    </div>
+    <p class="footer-legal">© <span id="footer-year">2026</span> SHAPED Apparel. All rights reserved. Secure payments by Stripe.</p>
+  </footer>
 
   <aside class="cart" aria-hidden="true">
     <div class="cart-head">
@@ -242,7 +282,9 @@
 
     <div class="cart-foot">
       <button class="button secondary full" id="clear-cart" type="button">Clear bag</button>
-      <button class="button primary full" id="checkout" type="button">Checkout</button>
+      <button class="button primary full shine" id="checkout" type="button">Checkout Securely with Stripe</button>
+      <button class="button secondary full" id="cart-quote" type="button">Request a Quote Instead</button>
+      <p class="cart-note">Shipping calculated at checkout. Free standard shipping over $100.</p>
 
       <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px;">
         <input id="cart-keep-toggle" type="checkbox" />

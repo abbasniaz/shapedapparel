@@ -12,7 +12,7 @@ const products = [
   { id: 8, name: "Corporate Polo", category: "workwear", price: 42, desc: "Smart fit branded polo", color: "#e5e7eb" }
 ];
 
-const SIZED_CATEGORIES = new Set(["tees", "hoodies"]);
+const SIZED_CATEGORIES = new Set(["tees", "hoodies", "workwear"]);
 const AVAILABLE_SIZES = ["S", "M", "L", "XL"];
 
 let activeFilter = "all";
@@ -76,7 +76,9 @@ function bindGlobalEvents() {
     });
   }
 
-  $("#checkout")?.addEventListener("click", openQuoteModal);
+  $("#checkout")?.addEventListener("click", startStripeCheckout);
+  $("#payment-checkout")?.addEventListener("click", startStripeCheckout);
+  $("#cart-quote")?.addEventListener("click", openQuoteModal);
   $("#payment-generate-quote")?.addEventListener("click", openQuoteModal);
   $("#quote-close")?.addEventListener("click", () => {
     $("#quote-modal")?.setAttribute("aria-hidden", "true");
@@ -118,7 +120,7 @@ function renderProducts() {
         <p>${escapeHtml(p.desc)}</p>
 
         <div class="product-foot">
-          <span>$${p.price}</span>
+          <span>$${p.price.toFixed(2)}</span>
 
           <div style="display:flex;gap:8px;align-items:center">
             ${
@@ -257,7 +259,7 @@ function renderCart() {
     <div class="cart-item">
       <div>
         <b>${escapeHtml(i.name)}</b>
-        <div>$${i.price}${i.size ? ` • Size: ${escapeHtml(i.size)}` : ""}</div>
+        <div>$${Number(i.price).toFixed(2)}${i.size ? ` • Size: ${escapeHtml(i.size)}` : ""}</div>
       </div>
 
       <div class="qty">
@@ -684,4 +686,41 @@ function revealGridItemsNow() {
   const grid = $("#product-grid");
   if (!grid) return;
   $$(".product-card", grid).forEach((el) => el.classList.add("in"));
+}
+
+// Footer year
+document.addEventListener("DOMContentLoaded", () => {
+  const y = document.getElementById("footer-year");
+  if (y) y.textContent = String(new Date().getFullYear());
+});
+
+// Real payment: Stripe Checkout via Netlify Function (server-side prices)
+let checkoutInFlight = false;
+async function startStripeCheckout() {
+  if (checkoutInFlight) return;
+  if (!cart.length) {
+    toast("Your bag is empty — add an item first");
+    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  checkoutInFlight = true;
+  const buttons = [$("#checkout"), $("#payment-checkout")].filter(Boolean);
+  const original = buttons.map((b) => b.textContent);
+  buttons.forEach((b) => { b.disabled = true; b.textContent = "Redirecting to secure checkout…"; });
+  try {
+    const res = await fetch("/.netlify/functions/create-checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart.map((i) => ({ id: i.id, size: i.size || null, qty: i.qty })) })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.url) throw new Error(data.error || "Checkout is not available yet");
+    window.location.href = data.url;
+  } catch (err) {
+    toast(err.message + " — you can request a quote instead");
+    openQuoteModal();
+  } finally {
+    checkoutInFlight = false;
+    buttons.forEach((b, idx) => { b.disabled = false; b.textContent = original[idx]; });
+  }
 }
