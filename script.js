@@ -694,33 +694,34 @@ document.addEventListener("DOMContentLoaded", () => {
   if (y) y.textContent = String(new Date().getFullYear());
 });
 
-// Real payment: Stripe Checkout via Netlify Function (server-side prices)
+// Real payment on GitHub Pages: Stripe Payment Links (no backend needed).
+// Fill in each product's live Payment Link URL from the Stripe Dashboard
+// (Product catalogue -> Payment Links) once the live Stripe account is active.
+// Example: 1: "https://buy.stripe.com/xxxx"
+const PAYMENT_LINKS = {
+  // 1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: ""
+};
+
 let checkoutInFlight = false;
-async function startStripeCheckout() {
+function startStripeCheckout() {
   if (checkoutInFlight) return;
   if (!cart.length) {
     toast("Your bag is empty — add an item first");
     document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
     return;
   }
-  checkoutInFlight = true;
-  const buttons = [$("#checkout"), $("#payment-checkout")].filter(Boolean);
-  const original = buttons.map((b) => b.textContent);
-  buttons.forEach((b) => { b.disabled = true; b.textContent = "Redirecting to secure checkout…"; });
-  try {
-    const res = await fetch("/.netlify/functions/create-checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: cart.map((i) => ({ id: i.id, size: i.size || null, qty: i.qty })) })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.url) throw new Error(data.error || "Checkout is not available yet");
-    window.location.href = data.url;
-  } catch (err) {
-    toast(err.message + " — you can request a quote instead");
+  const distinctIds = [...new Set(cart.map((i) => i.id))];
+  if (distinctIds.length > 1) {
+    toast("For multiple different items, please request a quote — or check out one item type at a time");
     openQuoteModal();
-  } finally {
-    checkoutInFlight = false;
-    buttons.forEach((b, idx) => { b.disabled = false; b.textContent = original[idx]; });
+    return;
   }
+  const link = PAYMENT_LINKS[distinctIds[0]];
+  if (!link) {
+    toast("Online card payment is being activated — please request a quote and we will send a secure payment link");
+    openQuoteModal();
+    return;
+  }
+  checkoutInFlight = true;
+  window.location.href = link;
 }

@@ -1,23 +1,21 @@
 # SHAPED Apparel Website
 
 Premium custom apparel storefront ("Built by Intent") with shop, cart,
-Stripe Checkout, quote form and Design Studio. Hosted on Netlify.
+Stripe Payment Links, quote form and Design Studio. Hosted on GitHub Pages:
+https://abbasniaz.github.io/shapedapparel/
 
 ## Deploy
-1. Connect this GitHub repository to Netlify. No build command is required;
-   the publish directory is `.` and functions live in `netlify/functions`.
-2. In Netlify, add the environment variable `STRIPE_SECRET_KEY`
-   (Site settings → Environment variables) using the secret key from the
-   Stripe Dashboard. Never commit this key to the repository.
-3. Test checkout first with a Stripe test-mode key (`sk_test_...`) and card
-   `4242 4242 4242 4242`, then switch to the live key (`sk_live_...`).
+GitHub Pages serves the `main` branch root. Push to `main` and the site
+updates automatically at https://abbasniaz.github.io/shapedapparel/
 
 ## Payments
-- Checkout is handled by `netlify/functions/create-checkout.mjs`, which
-  creates a Stripe Checkout Session. Card, Apple Pay and Google Pay are
-  available through Stripe; card details never touch this site.
-- Prices are defined server-side in that function AND in `script.js` for
-  display. Keep both in sync when prices change.
+- GitHub Pages cannot run a backend, so checkout uses Stripe Payment
+  Links. Create one Payment Link per product in the Stripe Dashboard
+  (live mode), enable shipping address collection, a size dropdown custom
+  field and adjustable quantity, then paste each `https://buy.stripe.com/...`
+  URL into `PAYMENT_LINKS` in `script.js`.
+- Card details never touch this site; Stripe hosts the payment page.
+- Keep product prices in Stripe in sync with `script.js`.
 - Shipping: $7.95 standard, free on orders over $100 (see `policies.html`).
 - Bulk/custom orders use the quote form (Formspree) and invoicing.
 
